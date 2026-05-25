@@ -1,0 +1,295 @@
+/* ==========================================================================
+   1. GLOBAL STYLES & VARIABLES
+   ========================================================================== */
+:root {
+    --bg-color: #121212;          /* Premium dark charcoal background */
+    --accent-orange: #FF7A30;     /* Your vibrant brand orange */
+    --text-white: #FFFFFF;
+    --text-muted: #8A8A8A;        /* For subtitles and readable quotes */
+    --text-bg-faded: rgba(255, 255, 255, 0.03); /* Faint text behind head */
+    --font-family: 'Urbanist', sans-serif;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background-color: var(--bg-color);
+    color: var(--text-white);
+    font-family: var(--font-family);
+    min-height: 100vh;
+    overflow-x: hidden;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+/* ==========================================================================
+   2. GLASSMORPHISM NAVBAR
+   ========================================================================== */
+.glass-navbar {
+    margin-top: 25px;
+    width: 90%;
+    max-width: 1200px;
+    padding: 10px 24px;
+    
+    /* Frosted glass effect */
+    background: rgba(255, 255, 255, 0.03);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    border-radius: 50px;
+    
+    position: fixed;
+    top: 0;
+    z-index: 100;
+}
+
+.nav-links {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    list-style: none;
+}
+
+.nav-links a {
+    color: var(--text-white);
+    text-decoration: none;
+    font-size: 16px;
+    font-weight: 500;
+    transition: color 0.3s ease;
+    padding: 10px 20px;
+}
+
+.nav-links a:hover {
+    color: var(--accent-orange);
+}
+
+/* Active "Home" Pill */
+.nav-links a.active-pill {
+    background-color: var(--accent-orange);
+    color: var(--text-white);
+    border-radius: 25px;
+}
+
+.logo img {
+    height: 35px;
+    display: block;
+}
+
+/* ==========================================================================
+   3. HERO CONTAINER (THE LAYOUT ANCHOR)
+   ========================================================================== */
+.hero-container {
+    margin-top: 120px; /* Leaves space for the floating navbar */
+    width: 100vw;
+    max-width: 1400px;
+    height: calc(100vh - 120px);
+    position: relative; /* Essential: anchors all absolute layers inside it */
+    display: grid;
+    grid-template-columns: 1fr 2fr 1fr; /* Left quote, Center graphics, Right info */
+    align-items: center;
+    padding: 0 5%;
+}
+
+/* ==========================================================================
+   4. LAYERING THE BACKGROUND TEXT
+   ========================================================================== */
+.hero-background-text {
+    position: absolute;
+    width: 100%;
+    text-align: center;
+    font-size: 9vw; /* Scales dynamically with screen width */
+    font-weight: 800;
+    color: var(--text-bg-faded);
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    top: 25%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    pointer-events: none; /* Allows clicking through the text layer */
+    z-index: 1;
+}
+
+/* ==========================================================================
+   5. TOP TEXT & NAME OVERLAY
+   ========================================================================== */
+.hero-text-content {
+    position: absolute;
+    top: 10%;
+    left: 50%;
+    transform: translateX(-50%);
+    text-align: center;
+    z-index: 4; /* Sits completely on top of everything */
+}
+
+.greeting-badge {
+    background: rgba(255, 255, 255, 0.07);
+    padding: 6px 16px;
+    border-radius: 20px;
+    font-size: 14px;
+    display: inline-block;
+    margin-bottom: 15px;
+    color: var(--text-muted);
+}
+
+.main-title {
+    font-size: 54px;
+    font-weight: 700;
+}
+
+.text-highlight {
+    color: var(--accent-orange);
+}
+
+/* ==========================================================================
+   6. GRAPHICS LAYER (SEMICIRCLE & PORTRAIT)
+   ========================================================================== */
+.hero-graphic-center {
+    grid-column: 2;
+    position: relative;
+    display: flex;
+    justify-content: center;
+    align-items: flex-end;
+    height: 80%;
+    align-self: flex-end;
+    z-index: 2;
+}
+
+/* The Orange Shape */
+.orange-semicircle {
+    width: 480px;
+    height: 240px; /* Half of width to make a perfect semicircle */
+    background-color: var(--accent-orange);
+    border-radius: 240px 240px 0 0; /* Rounds only top corners */
+    position: absolute;
+    bottom: 0;
+    z-index: 2;
+}
+
+/* ==========================================================================
+   FLIP CARD EFFECT FOR PORTRAIT
+   ========================================================================== */
+
+/* 1. The main wrapper box setting up the 3D perspective space */
+.flip-card {
+    background-color: transparent;
+    width: 300px;         /* Match this roughly to your portrait width */
+    height: 440px;        /* Matches your preferred image height */
+    perspective: 1000px;  /* Essential: Gives a 3D depth look to the flip */
+    z-index: 3;           /* Sits on top of the orange semicircle */
+    position: absolute;
+    bottom: 0;
+    left:50%;
+    transform: translateX(-50%);
+
+}
+
+/* 2. The inner container that actually rotates */
+.flip-card-inner {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    text-align: center;
+    transition: transform 0.6s cubic-bezier(0.4, 0, 0.2, 1); /* Premium smooth transition */
+    transform-style: preserve-3d; /* Tells the browser to keep it 3D */
+}
+
+/* 3. THE MAGIC TRIGGER: Flips the inner container 180 degrees on hover */
+.flip-card:hover .flip-card-inner {
+    transform: rotateY(180deg);
+}
+
+/* 4. Common settings for both front and back faces */
+.flip-card-front, .flip-card-back {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    -webkit-backface-visibility: hidden; /* Hides the back side of a layer while turning */
+    backface-visibility: hidden;
+    display: flex;
+    justify-content: center;
+    align-items: flex-end;
+}
+
+/* Position the front side normally */
+.flip-card-front {
+    z-index: 2;
+}
+
+/* Pre-rotate the back side so it faces away from the user initially */
+.flip-card-back {
+    transform: rotateY(180deg);
+}
+
+/* 5. Clean layout sizing for your actual images inside the card */
+.hero-portrait {
+    height: 100%;
+    width: auto;
+    object-fit: contain;
+    display: block;
+}
+
+.decorative-doodle {
+    position: absolute;
+    left: 10%;
+    top: 30%;
+    z-index: 4;
+}
+
+/* ==========================================================================
+   7. SIDE CONTENT BLOCKS (LEFT QUOTE & RIGHT TEXT)
+   ========================================================================== */
+/* Left Quote block styles */
+.hero-quote-left {
+    grid-column: 1;
+    z-index: 5;
+    max-width: 280px;
+}
+
+.quote-icon {
+    font-size: 48px;
+    color: var(--accent-orange);
+    display: block;
+    line-height: 1;
+    margin-bottom: -10px;
+}
+
+.hero-quote-left blockquote {
+    font-size: 16px;
+    line-height: 1.6;
+    color: var(--text-muted);
+}
+
+.hero-quote-left strong {
+    color: var(--text-white);
+}
+
+/* Right Status block styles */
+.hero-info-right {
+    grid-column: 3;
+    z-index: 5;
+    text-align: left;
+    justify-self: flex-end;
+}
+
+.timeline {
+    font-size: 22px;
+    font-weight: 700;
+    color: var(--text-white);
+    margin-bottom: 8px;
+}
+
+.role {
+    font-size: 16px;
+    color: var(--text-muted);
+    margin-bottom: 4px;
+}
+
+.role-secondary {
+    font-size: 14px;
+    color: rgba(255, 255, 255, 0.4);
+}
